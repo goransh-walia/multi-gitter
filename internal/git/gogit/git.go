@@ -217,13 +217,13 @@ func (g *Git) Push(ctx context.Context, remoteName, remoteReference string, forc
 	var refSpecs []config.RefSpec
 
 	if remoteReference != "" {
-		// go-git doesn't support refSpec like HEAD:<name>, so first we need to resolve SHA1 commit related to HEAD
+		// go-git doesn't support refSpec like HEAD:<name>, so first we need to resolve reference related to HEAD
 		head, err := g.repo.Head()
 		if err != nil {
 			return errors.Wrap(err, "Unable to get HEAD")
 		}
 		refSpecs = []config.RefSpec{
-			config.RefSpec(head.Hash().String() + ":" + remoteReference),
+			config.RefSpec(head.Name().String() + ":" + remoteReference),
 		}
 	}
 
